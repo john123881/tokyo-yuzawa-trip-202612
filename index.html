@@ -33,13 +33,10 @@
   .day-intro h2{font-size:27px}
   .map-panel{padding:12px}
   .day-map{height:235px!important}
-  .event summary{gap:9px;padding:14px 12px;align-items:flex-start}
-  .clock{min-width:0;flex:0 0 88px;line-height:1.35;font-size:12px;overflow-wrap:anywhere}
-  .event-title{line-height:1.45;font-size:14px}
-  .event.cross-day summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:6px 10px}
-  .event.cross-day .clock{grid-column:1 / -1;min-width:0;white-space:normal}
-  .event.cross-day .event-title{grid-column:1;grid-row:2}
-  .event.cross-day .chevron{grid-column:2;grid-row:2;justify-self:end}
+  .event summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:5px 10px;padding:14px 12px;align-items:start}
+  .clock{grid-column:1 / -1;min-width:0;line-height:1.35;font-size:12px;overflow-wrap:anywhere;white-space:normal}
+  .event-title{grid-column:1;grid-row:2;line-height:1.45;font-size:14px}
+  .chevron{grid-column:2;grid-row:2;justify-self:end}
   .chevron{flex:0 0 auto}
   .event-body{padding:14px 12px}
   .detail{grid-template-columns:minmax(0,70px) minmax(0,1fr);gap:8px;font-size:13px}
@@ -175,7 +172,6 @@ days.forEach((d,i)=>{
   d.events.forEach((e,j)=>{
     const card=document.createElement("details");
     card.className="event";
-    if((e[0].match(/\d{1,2}\/\d{1,2}/g)||[]).length>1)card.classList.add("cross-day");
     const yen=Number(e[6]||0);
     card.innerHTML='<summary><span class="clock">'+esc(e[0])+'</span><span class="event-title">'+esc(e[1])+'</span><span class="chevron" aria-hidden="true">+</span></summary><div class="event-body"><div class="detail"><dt>時間範圍</dt><dd>'+esc(e[0])+'</dd><dt>交通方式</dt><dd>'+esc(e[4])+'</dd><dt>地點路線</dt><dd>'+esc(e[2])+' → '+esc(e[3])+'</dd><dt>預計費用</dt><dd class="price">¥'+yen.toLocaleString("ja-JP")+'（NT$'+Math.round(yen*.209).toLocaleString("en-US")+'）</dd><dt>行程內容</dt><dd>'+esc(e[5])+'</dd></div><div><a class="navigate" href="'+directions(e[2],e[3])+'" target="_blank" rel="noopener">在 Google 地圖開啟路線 ↗</a>'+(e[7]?'<a class="navigate" style="margin-left:14px" href="'+esc(e[7])+'" target="_blank" rel="noopener">資料來源 ↗</a>':"")+'</div></div>';
     card.addEventListener("toggle",()=>{
