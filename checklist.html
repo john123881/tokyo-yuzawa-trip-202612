@@ -7,13 +7,17 @@
 <title>出發準備清單｜東京・湯澤跨年行程</title>
 <style>
 :root{--ink:#183543;--muted:#61747a;--line:#dce5e2;--sea:#186f79;--bg:#f6f5f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:var(--sea)}.wrap{width:min(100% - 32px,760px);margin:auto}.top{background:#173542;color:#fff;padding:26px 0}.top a{color:#d0edeb}.top h1{font-size:clamp(26px,5vw,38px);margin:10px 0 4px}.top p{margin:0;color:#d0edeb}.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.main{padding:24px 0 60px}.notice{background:#fff;border:1px solid var(--line);padding:22px;border-radius:17px;box-shadow:0 12px 30px #1735420d}.notice strong{display:block;font-size:20px;margin-bottom:5px}.notice p{margin:6px 0;color:var(--muted)}.private-fallback{display:inline-block;margin-top:12px;border-radius:10px;background:var(--sea);color:#fff;padding:10px 15px;text-decoration:none;font-weight:700}@media(max-width:600px){.wrap{width:min(100% - 20px,760px)}.top{padding:20px 0}.main{padding-top:14px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:var(--sea)}.wrap{width:min(100% - 32px,940px);margin:auto}.top{background:#173542;color:#fff;padding:26px 0}.top a{color:#d0edeb}.top h1{font-size:clamp(26px,5vw,38px);margin:10px 0 4px}.top p{margin:0;color:#d0edeb}.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.main{padding:24px 0 70px}.status{background:#e1efeb;border:1px solid #c6e3da;padding:12px 16px;border-radius:12px;margin-bottom:10px}.status.error{background:#fff0e8;border-color:#f0c7b6}.status strong{display:block}.progress{font-size:14px;margin:12px 0}.group{background:#fff;border:1px solid var(--line);border-radius:17px;margin:17px 0;padding:18px 20px}.group h2{font-size:20px;margin:0}.group p{margin:2px 0 15px;color:var(--muted);font-size:14px}.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:start}.item input{width:20px;height:20px;accent-color:var(--sea);margin:3px 0 0;cursor:pointer}.item label{cursor:pointer;font-weight:650;overflow-wrap:anywhere}.item.done label{text-decoration:line-through;color:var(--muted)}.meta{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px;overflow-wrap:anywhere}.meta a{white-space:nowrap}.tag{display:inline-block;background:#e1efeb;border-radius:6px;padding:0 6px;color:var(--sea);font-size:12px;margin-right:5px}.tag.urgent{background:#fff0e8;color:#b55330}.sources{font-size:13px;color:var(--muted);margin-top:24px}.sources p{margin:5px 0}@media(max-width:500px){.wrap{width:min(100% - 20px,940px)}.group{padding:15px}.item{gap:9px}.top{padding:20px 0}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><nav class="nav"><a href="./index.html">← 返回行程</a><span>2026/12/29—2027/01/03</span></nav><h1>出發準備清單</h1><p>勾選狀態永久保存到私人 Google 試算表。</p></div></header>
+<header class="top"><div class="wrap"><nav class="nav"><a href="./index.html">← 返回行程</a><span>2026/12/29—2027/01/03</span></nav><h1>出發準備清單</h1><p>訂票、預約、打包與登機規則；每日行程另外查看。</p></div></header>
 <main class="wrap main">
-<div class="notice"><strong>開啟私人勾選清單</strong><p>Google 不允許私人登入頁嵌入其他網站，因此清單會在新分頁開啟。請使用部署 Apps Script 的同一個 Google 帳號登入。</p><p>勾選狀態仍會永久保存到私人 Google 試算表，並跨手機與電腦同步。</p><a class="private-fallback" href="https://script.google.com/macros/s/AKfycbxOjuVzvhteH6gx-26pNJ_0p9hvh6hHMbkeCVY4CRmOvHpUcSsXL4E9W2AQ6H4VVbZQ/exec" target="_blank" rel="noopener noreferrer">開啟私人勾選清單 →</a></div>
+<div id="storage-status" class="status" role="status"><strong>儲存在這個瀏覽器</strong>勾選後會自動保存；重新整理或重新開啟同一瀏覽器仍會保留。</div>
+<div id="progress" class="progress">載入清單中…</div>
+<div id="groups"></div>
+<div class="sources"><p>紀錄不會跨手機、電腦或不同瀏覽器同步。使用無痕模式或清除網站資料後，勾選紀錄會消失。</p><p>勾選表示你已完成該事項，不代表網站替你購票、申請或訂位。年末營業和雪場開放受天候及公告影響。</p></div>
 </main>
+<script src="./checklist-app.js"></script>
 </body>
 </html>

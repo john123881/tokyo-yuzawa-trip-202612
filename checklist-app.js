@@ -1,25 +1,10 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173542">
-<title>出發準備清單｜東京・湯澤跨年行程</title>
-<style>
-:root{--ink:#183543;--muted:#61747a;--line:#dce5e2;--sea:#186f79;--bg:#f6f5f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}a{color:var(--sea)}.wrap{width:min(100% - 32px,940px);margin:auto}.top{background:#173542;color:#fff;padding:26px 0}.top a{color:#d0edeb}.top h1{font-size:clamp(26px,5vw,38px);margin:10px 0 4px}.top p{margin:0;color:#d0edeb}.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.nav a{padding:6px 0}.main{padding:24px 0 70px}.status{background:#e1efeb;border:1px solid #c6e3da;padding:12px 16px;border-radius:12px;margin-bottom:20px}.status.error{background:#fff0e8;border-color:#f0c7b6}.status strong{display:block}.group{background:#fff;border:1px solid var(--line);border-radius:17px;margin:17px 0;padding:18px 20px}.group h2{font-size:20px;margin:0}.group p{margin:2px 0 15px;color:var(--muted);font-size:14px}.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:start}.item input{width:20px;height:20px;accent-color:var(--sea);margin:3px 0 0;cursor:pointer}.item label{cursor:pointer;font-weight:650;overflow-wrap:anywhere}.item.done label{text-decoration:line-through;color:var(--muted)}.meta{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px}.meta a{white-space:nowrap}.tag{display:inline-block;background:#e1efeb;border-radius:6px;padding:0 6px;color:var(--sea);font-size:12px;margin-right:5px}.tag.urgent{background:#fff0e8;color:#b55330}.progress{font-size:14px;margin:12px 0}.sources{font-size:13px;color:var(--muted);margin-top:24px}.sources p{margin:5px 0}@media(max-width:500px){.group{padding:15px}.item{gap:9px}.top{padding:20px 0}}
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap"><nav class="nav"><a href="https://john123881.github.io/tokyo-yuzawa-trip-202612/" target="_top">← 返回行程</a><span>2026/12/29—2027/01/03</span></nav><h1>出發準備清單</h1><p>訂票、預約、打包與登機規則；每日行程另外查看。</p></div></header>
-<main class="wrap main">
-<div id="save-status" class="status" role="status"><strong>連接 Google 試算表中</strong>勾選狀態會存到你的私人 Google 試算表，不使用 localStorage。</div>
-<div id="progress" class="progress"></div>
-<div id="groups"></div>
-<div class="sources"><p>資料核對日期：2026/11/30。航班尚未定案，樂桃行李規則僅供選搭樂桃時使用；改搭其他航空公司請以實際票種和官網為準。</p><p>勾選表示你已完成該事項，不代表網站替你購票、申請或訂位。年末營業和雪場開放受天候及公告影響。</p></div>
-</main>
-<script>
-const groups=[
+(function (global, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.TripChecklist = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const STORAGE_KEY = 'tokyo-yuzawa-checklist-v1';
+  const groups=[
 {title:'優先預訂與申請',hint:'先確認機票與兩地住宿，再處理跨年活動和滑雪。',items:[
 ['flight','確認 12/28 晚出發、12/29 抵達與 1/3 回程航班','核對機場、航班日期、入境時間與回程行李額度；目前頁面的航班只是預計。','https://www.flypeach.com/tw','優先'],
 ['yuzawa-stay','確認湯澤 12/29、12/30 兩晚住宿','Kaido Yuzawa Onsen Hostel 的價格、空房、入住和寄放行李規則都需再核對。','https://www.booking.com/','優先'],
@@ -66,30 +51,71 @@ const groups=[
 ['flight-status','確認兩段航班的報到航廈、行李與航班動態','手機通知、郵件與官方網站都確認一次。','https://www.flypeach.com/tw']
 ]}
 ];
-const root=document.querySelector('#groups');
-const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const all=groups.flatMap(g=>g.items);
-root.innerHTML=groups.map((group,i)=>`<section class="group"><h2>${escapeHtml(group.title)}</h2><p>${escapeHtml(group.hint)}</p>${group.items.map(([id,title,detail,url,tag])=>`<div class="item" data-id="${id}"><input type="checkbox" id="task-${id}" disabled aria-describedby="save-status"><div><label for="task-${id}">${tag?`<span class="tag ${tag==='今天截止'||tag==='有期限'?'urgent':''}">${escapeHtml(tag)}</span>`:''}${escapeHtml(title)}</label><span class="meta">${escapeHtml(detail)} ${url?`<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">官方／參考資料 ↗</a>`:''}</span></div></div>`).join('')}</section>`).join('');
-document.querySelector('#progress').textContent=`共 ${all.length} 項待辦。`;
-const status=document.querySelector('#save-status');
-const inputs=[...document.querySelectorAll('.item input')];
-function setStatus(title,message,error=false){status.classList.toggle('error',error);status.innerHTML=`<strong>${escapeHtml(title)}</strong>${escapeHtml(message)}`;}
-function updateProgress(){const count=inputs.filter(input=>input.checked).length;document.querySelector('#progress').textContent=`已完成 ${count} / ${all.length} 項。`}
-if(window.google&&google.script&&google.script.run){
-  google.script.run.withSuccessHandler(saved=>{
-    inputs.forEach(input=>{input.checked=Boolean(saved[input.closest('.item').dataset.id]);input.disabled=false;input.closest('.item').classList.toggle('done',input.checked)});
-    updateProgress();setStatus('已連接 Google 試算表','勾選後會立即儲存；重新開啟或換裝置登入同一 Google 帳號即可繼續。');
-  }).withFailureHandler(error=>setStatus('讀取失敗',error.message||String(error),true)).getChecklistState();
-  inputs.forEach(input=>input.addEventListener('change',()=>{
-    const id=input.closest('.item').dataset.id,checked=input.checked;
-    input.disabled=true;setStatus('儲存中','請稍候，正在寫入 Google 試算表。');
-    google.script.run.withSuccessHandler(()=>{input.disabled=false;input.closest('.item').classList.toggle('done',checked);updateProgress();setStatus('已儲存','勾選狀態已同步到 Google 試算表。')}).withFailureHandler(error=>{
-      input.checked=!checked;input.disabled=false;setStatus('儲存失敗',error.message||String(error),true)
-    }).saveChecklistItem(id,checked);
-  }));
-}else{
-  status.classList.remove('error');
-}
-</script>
-</body>
-</html>
+  const allowedIds = new Set(groups.flatMap(group => group.items.map(item => item[0])));
+  function cleanState(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+    const result = {};
+    for (const [id, checked] of Object.entries(value)) if (allowedIds.has(id) && checked === true) result[id] = true;
+    return result;
+  }
+  function readState(storage) {
+    try { const raw = storage.getItem(STORAGE_KEY); return raw ? cleanState(JSON.parse(raw)) : {}; }
+    catch { return {}; }
+  }
+  function writeState(storage, state) {
+    try { storage.setItem(STORAGE_KEY, JSON.stringify(cleanState(state))); return true; }
+    catch { return false; }
+  }
+  function updateState(state, id, checked) {
+    const next = cleanState(state);
+    if (!allowedIds.has(id)) return next;
+    if (checked) next[id] = true; else delete next[id];
+    return next;
+  }
+  function setItemState(storage, state, id, checked) {
+    const next = updateState(state, id, checked); writeState(storage, next); return next;
+  }
+  function completedCount(state) { return Object.values(cleanState(state)).filter(Boolean).length; }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
+  }
+  function start(documentObject, storage) {
+    const root = documentObject.querySelector('#groups');
+    const progress = documentObject.querySelector('#progress');
+    const status = documentObject.querySelector('#storage-status');
+    if (!root || !progress || !status) return;
+    root.innerHTML = groups.map(group => `<section class="group"><h2>${escapeHtml(group.title)}</h2><p>${escapeHtml(group.hint)}</p>${group.items.map(([id,title,detail,url,tag]) => `<div class="item" data-id="${id}"><input type="checkbox" id="task-${id}"><div><label for="task-${id}">${tag ? `<span class="tag ${tag === '有期限' ? 'urgent' : ''}">${escapeHtml(tag)}</span>` : ''}${escapeHtml(title)}</label><span class="meta">${escapeHtml(detail)} ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">官方／參考資料 ↗</a>` : ''}</span></div></div>`).join('')}</section>`).join('');
+    let state = readState(storage);
+    const inputs = [...root.querySelectorAll('input[type="checkbox"]')];
+    function render() {
+      inputs.forEach(input => {
+        const item = input.closest('.item');
+        input.checked = state[item.dataset.id] === true;
+        item.classList.toggle('done', input.checked);
+      });
+      progress.textContent = `已完成 ${completedCount(state)} / ${allowedIds.size} 項。`;
+    }
+    inputs.forEach(input => input.addEventListener('change', () => {
+      const id = input.closest('.item').dataset.id;
+      const next = updateState(state, id, input.checked);
+      if (writeState(storage, next)) {
+        state = next; status.textContent = '勾選狀態已儲存在這個瀏覽器。'; status.classList.remove('error');
+      } else {
+        status.textContent = '瀏覽器無法儲存資料；這次勾選不會保留。'; status.classList.add('error');
+      }
+      render();
+    }));
+    render();
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+      try { start(document, globalThis.localStorage); }
+      catch {
+        const status = document.querySelector('#storage-status');
+        if (status) { status.textContent = '瀏覽器無法使用本機儲存空間；清單仍可閱讀。'; status.classList.add('error'); }
+      }
+    });
+  }
+  return { STORAGE_KEY, groups, readState, writeState, updateState, setItemState, completedCount, start };
+});
+
