@@ -118,4 +118,3 @@
   }
   return { STORAGE_KEY, groups, readState, writeState, updateState, setItemState, completedCount, start };
 });
-
