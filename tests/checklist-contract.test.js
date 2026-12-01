@@ -98,17 +98,14 @@ test('Apps Script UI exposes the same 35 stable items accepted by the server', (
   assert.equal(server.getWriteCount(), 35);
 });
 
-test('GitHub Pages embeds one private Apps Script URL with a visible fallback', () => {
+test('GitHub Pages opens the private Apps Script without embedding Google login', () => {
   const html = fs.readFileSync(path.join(root, 'checklist.html'), 'utf8');
-  const iframe = html.match(/<iframe[^>]+src="([^"]+)"[^>]*>/i);
   const fallback = html.match(/<a[^>]+class="[^"]*private-fallback[^"]*"[^>]+href="([^"]+)"[^>]*>/i);
-  assert.ok(iframe, 'checklist page needs an iframe');
-  assert.ok(fallback, 'checklist page needs a visible new-tab fallback');
-  assert.equal(iframe[1], fallback[1]);
-  assert.match(iframe[1], /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/);
-  assert.match(iframe[0], /title="私人出發準備清單"/);
+  assert.doesNotMatch(html, /<iframe\b/i);
+  assert.ok(fallback, 'checklist page needs a visible private-app link');
+  assert.match(fallback[1], /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/);
   assert.match(fallback[0], /target="_blank"/);
-  assert.match(html, /第三方 Cookie|登入/);
+  assert.match(html, /Google 帳號/);
 });
 
 test('homepage routes checklist actions through the protected checklist page', () => {
