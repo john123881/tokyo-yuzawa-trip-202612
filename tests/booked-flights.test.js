@@ -28,3 +28,8 @@ test('return flight and Haneda overnight plan match the booking', () => {
   assert.match(html, /最晚 04:55/);
   assert.match(html, /08:55/);
 });
+
+test('paid round-trip airfare is included without exposing booking credentials', () => {
+  assert.match(html, /來回機票實付 NT\$11,939/);
+  assert.doesNotMatch(html, /88EE7F|LIU CHONGQING|16F|14F/);
+});

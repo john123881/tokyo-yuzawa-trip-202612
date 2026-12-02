@@ -60,9 +60,9 @@
 <div class="wrap prep-nav"><a href="./checklist.html">開啟準備清單 →</a></div>
 <main class="wrap main">
 <div id="panels"></div>
-<div class="note"><strong>出發前確認</strong>：MM620 與 MM859 已訂；仍需確認湯澤和東京住宿、GALA 營業與教練、年末新幹線、跨年活動入場方式，以及 1/2 燒肉單人訂位。除已標示航班外，表內時間皆為建議區間。</div>
+<div class="note"><strong>出發前確認</strong>：MM620 與 MM859 已訂，來回機票實付 NT$11,939；仍需確認湯澤和東京住宿、GALA 營業與教練、年末新幹線、跨年活動入場方式，以及 1/2 燒肉單人訂位。除已標示航班外，表內時間皆為建議區間。</div>
 </main>
-<footer class="foot"><div class="wrap"><p>來回機票已訂；住宿與其他行程仍以完成訂位後的資料為準。地圖標的是停留點，虛線只是概略順序，不代表鐵道或步行路線。點行程內「開啟路線」查看實際導航。</p><p>官方查詢：<a href="https://gala.co.jp/winter/" target="_blank" rel="noopener">GALA</a><a href="https://www.jreast.co.jp/" target="_blank" rel="noopener">JR 東日本</a><a href="https://www.flypeach.com/en/lm/ai/airports/airportguide_international/hnd" target="_blank" rel="noopener">樂桃羽田指南</a><a href="https://tokyo-haneda.com/en/" target="_blank" rel="noopener">羽田機場</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>來回機票已訂，實付 NT$11,939；住宿與其他行程仍以完成訂位後的資料為準。地圖標的是停留點，虛線只是概略順序，不代表鐵道或步行路線。點行程內「開啟路線」查看實際導航。</p><p>官方查詢：<a href="https://gala.co.jp/winter/" target="_blank" rel="noopener">GALA</a><a href="https://www.jreast.co.jp/" target="_blank" rel="noopener">JR 東日本</a><a href="https://www.flypeach.com/en/lm/ai/airports/airportguide_international/hnd" target="_blank" rel="noopener">樂桃羽田指南</a><a href="https://tokyo-haneda.com/en/" target="_blank" rel="noopener">羽田機場</a></p></div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const days=[
@@ -169,7 +169,7 @@ const root=document.querySelector("#panels");
 const total=days.reduce((sum,d)=>sum+d.events.reduce((s,e)=>s+Number(e[6]||0),0),77650);
 const estimate=document.createElement("div");
 estimate.className="estimate";
-estimate.innerHTML='<strong>未訂項目旅費估算（單人）</strong><span>含 12/31 上午滑雪與跨年晚餐：¥'+total.toLocaleString("ja-JP")+'（約 NT$'+Math.round(total*.209).toLocaleString("en-US")+'）</span><small>來回機票已購買，不再列入此估算；目前主要包含湯澤 2 晚 ¥17,650、東京 3 晚 ¥60,000、交通、餐食與活動，未含購物。12/31 不滑可減約 ¥19,000。換算以 1 日圓 ≈ NT$0.209 粗估，實際匯率依付款時為準。</small>';
+estimate.innerHTML='<strong>未訂項目旅費估算（單人）</strong><span>含 12/31 上午滑雪與跨年晚餐：¥'+total.toLocaleString("ja-JP")+'（約 NT$'+Math.round(total*.209).toLocaleString("en-US")+'）</span><small>來回機票實付 NT$11,939，不再列入上方未訂項目估算；目前主要包含湯澤 2 晚 ¥17,650、東京 3 晚 ¥60,000、交通、餐食與活動，未含購物。12/31 不滑可減約 ¥19,000。換算以 1 日圓 ≈ NT$0.209 粗估，實際匯率依付款時為準。</small>';
 root.before(estimate);
 days.forEach((d,i)=>{
   const panel=document.createElement("section");
