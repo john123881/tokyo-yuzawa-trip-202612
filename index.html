@@ -47,21 +47,22 @@
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><div class="eyebrow">2026/12/29—2027/01/03</div><h1>東京・湯澤跨年行程</h1><p>12/29 抵達湯澤，12/30 滑雪，12/31 返回東京跨年，1/3 返台。點選日期查看交通、時間、費用與地圖。</p><div class="chips"><span class="chip">6 天 5 夜</span><span class="chip">湯澤 2 晚 · 東京 3 晚</span><span class="chip">大眾交通</span></div></div></header>
+<header class="hero"><div class="wrap"><div class="eyebrow">2026/12/29—2027/01/04</div><h1>東京・湯澤跨年行程</h1><p>12/29 抵達湯澤，12/30 滑雪，12/31 返回東京跨年；1/3 晚間前往羽田，1/4 清晨返台。點選日期查看交通、時間、費用與地圖。</p><div class="chips"><span class="chip">7 天 6 夜</span><span class="chip">湯澤 2 晚 · 東京 3 晚 · 羽田機場 1 晚</span><span class="chip">大眾交通</span></div></div></header>
 <div class="tab-shell"><div class="tabs" role="tablist" aria-label="依日期查看行程">
 <button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0" data-day="0"><b>12/29（二）</b><small>抵達湯澤</small></button>
 <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" data-day="1"><b>12/30（三）</b><small>GALA 滑雪</small></button>
 <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-day="2"><b>12/31（四）</b><small>回東京跨年</small></button>
 <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-day="3"><b>1/1（五）</b><small>初詣與水族館</small></button>
 <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-day="4"><b>1/2（六）</b><small>鎌倉與和牛</small></button>
-<button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-day="5"><b>1/3（日）</b><small>返台</small></button>
+<button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" data-day="5"><b>1/3（日）</b><small>東京與羽田</small></button>
+<button class="tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-day="6"><b>1/4（一）</b><small>清晨返台</small></button>
 </div></div>
 <div class="wrap prep-nav"><a href="./checklist.html">開啟準備清單 →</a></div>
 <main class="wrap main">
 <div id="panels"></div>
-<div class="note"><strong>出發前確認</strong>：航班與機場、湯澤和東京住宿、GALA 營業與教練、年末新幹線、跨年活動入場方式，以及 1/2 燒肉單人訂位。表內時間是建議區間，不是已訂班次。</div>
+<div class="note"><strong>出發前確認</strong>：MM620 與 MM859 已訂；仍需確認湯澤和東京住宿、GALA 營業與教練、年末新幹線、跨年活動入場方式，以及 1/2 燒肉單人訂位。除已標示航班外，表內時間皆為建議區間。</div>
 </main>
-<footer class="foot"><div class="wrap"><p>行程時間、機票與住宿皆尚未訂妥；地圖標的是停留點，虛線只是概略順序，不代表鐵道或步行路線。點行程內「開啟路線」查看實際導航。</p><p>官方查詢：<a href="https://gala.co.jp/winter/" target="_blank" rel="noopener">GALA</a><a href="https://www.jreast.co.jp/" target="_blank" rel="noopener">JR 東日本</a><a href="https://www.trip-kamakura.com/" target="_blank" rel="noopener">鎌倉觀光協會</a><a href="https://tokyo-nighttime-project.jp/" target="_blank" rel="noopener">東京夜間活動</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>來回機票已訂；住宿與其他行程仍以完成訂位後的資料為準。地圖標的是停留點，虛線只是概略順序，不代表鐵道或步行路線。點行程內「開啟路線」查看實際導航。</p><p>官方查詢：<a href="https://gala.co.jp/winter/" target="_blank" rel="noopener">GALA</a><a href="https://www.jreast.co.jp/" target="_blank" rel="noopener">JR 東日本</a><a href="https://www.flypeach.com/en/lm/ai/airports/airportguide_international/hnd" target="_blank" rel="noopener">樂桃羽田指南</a><a href="https://tokyo-haneda.com/en/" target="_blank" rel="noopener">羽田機場</a></p></div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const days=[
@@ -99,7 +100,7 @@ const eventStops=[[[0],[0,1,2],[1],[2]],[[0,1],[1],[1],[1,2]],[[0],[0,1],[1,2,3]
 // 2026-11-30 planning snapshot. Times and unbooked prices are estimates, not reservations.
 const detailedDays=[
 {title:"抵達湯澤與寄放行李",summary:"成田機場入境後搭車前往越後湯澤；中午寄放行李，下午在車站附近散步。",stay:"Kaido Yuzawa Onsen Hostel｜12/29–12/31，2晚估 ¥17,650（NT$3,689）",stops:[["桃園機場",25.0797,121.2342],["成田機場",35.772,140.3929],["東京站",35.6812,139.7671],["越後湯澤站",36.9358,138.8095],["Kaido Yuzawa Onsen Hostel",36.9381,138.8135],["中野屋 湯澤本店",36.9368,138.8114],["ぽんしゅ館",36.9358,138.8095],["本陣ダイニング",36.9358,138.8095]],routes:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,4],[4,7,4]],events:[
-["12/28 23:45–12/29 06:30","樂桃 MM620 紅眼航班（預計）","桃園國際機場","成田機場","飛機｜12/29 02:25 起飛、06:30 抵達（日本時間）","前一晚約 23:45 到桃園機場報到。航班時刻為候選，尚未訂位；單程抓 ¥48,000（NT$10,032），含行李與否依票種。",48000,"https://www.flypeach.com/book/schedules/tw/"],
+["12/29 02:25–06:30","樂桃 MM620 已訂航班","桃園機場第 1 航廈","成田機場第 1 航廈","飛機｜A320neo，約 3 小時 5 分","建議 12/28 深夜抵達桃園機場辦理國際線報到。Standard 票價含 1 件託運行李；航班與航廈以航空公司最新通知為準。",0,"https://www.flypeach.com/book/schedules/tw/"],
 ["06:30–08:30","入境、領行李與早餐（預計）","成田機場","成田機場車站","步行｜預留 2 小時","出關後在機場買早餐 ¥900（NT$188）；若班機或入境延誤，後面的列車整體順延。",900],
 ["08:45–09:50","成田特快 N'EX 進東京（預計）","成田機場","東京站","JR 成田特快｜車程約 60–70 分","優先選一車直達東京站，預留轉乘新幹線 30 分以上；¥3,070（NT$642）為交通預算估值，訂票時核價。",3070,"https://www.jreast.co.jp/en/"],
 ["10:40–12:05","上越新幹線到越後湯澤（預計）","東京站","越後湯澤站","JR 上越新幹線 Toki／Tanigawa｜約 75–90 分","這是預留約 50 分轉乘後的時間窗，尚非已確認班次；指定席預算 ¥6,900（NT$1,442），年末建議提早訂。",6900,"https://timetables.jreast.co.jp/en/2612/timetable/tt1039/1039050.html"],
@@ -148,13 +149,17 @@ const detailedDays=[
 ["16:00–17:30","回東京飯店稍作整理（預計）","由比濱／鎌倉站","新橋站","步行＋江之電＋JR｜約 75–90 分","回程預抓 ¥1,250（NT$261），路上不追加景點；回飯店放下當日物品。",1250],
 ["18:30–20:00","NIKUGEN 赤坂和牛燒肉（預計）","新橋站／飯店","NIKUGEN 赤坂","東京地鐵＋步行｜約 25–35 分","店家已公告 1/2 11:00–23:00 營業。單人點餐預留 ¥7,000（NT$1,463），實際按菜單；訂位時註明一人，別選需兩人起的套餐。",7200,"https://www.nikugen.jp/akasaka/"],
 ["20:00–20:40","回飯店休息（預計）","NIKUGEN 赤坂","APA 新橋御成門","東京地鐵＋步行｜約 25–35 分","車資預留 ¥200（NT$42）。雨天可把整日改橫濱港區，燒肉晚餐照常。",200]]},
-{title:"東京採買與返台",summary:"早上退房並寄放行李；依航班時間安排採買，再前往機場。",stay:"東京住宿 10:00 退房｜當晚回台",stops:[["APA 新橋御成門",35.6619,139.7537],["新橋站",35.6663,139.7586],["成田機場",35.772,140.3929],["桃園機場",25.0797,121.2342]],routes:[[0],[0,1],[1,0],[0,1,2],[2],[2,3]],events:[
-["09:00–10:00","早餐、退房並寄放行李（預計）","APA 新橋御成門","APA 櫃檯","飯店內｜¥0（需確認）","飯店 10:00 退房；寄放到下午須與櫃檯確認。早餐抓 ¥900（NT$188）。",900,"https://www3.apahotel.com/en/hotel/syutoken/tokyo/shinbashi-onarimon/"],
-["10:00–12:30","新橋／銀座順路採買（預計）","飯店","新橋／銀座附近","步行或地鐵｜約 10–20 分","只逛飯店附近，購物屬個人預算不列入旅費；若航班較早則直接省略。交通預抓 ¥200（NT$42）。",200],
-["12:30–13:30","飯店內牛若丸午餐、取行李（預計）","新橋／銀座","APA 新橋御成門","步行／地鐵","暫排飯店內 Wagyu Yakiniku Gyuwakamaru 午餐，店家日常午餐 11:00–14:30；1/3 年始營業仍需再核。餐費抓 ¥1,800（NT$376），取行李後直赴機場。",1800,"https://www3.apahotel.com/en/hotel/syutoken/tokyo/shinbashi-onarimon/pamphlet/"],
-["13:30–15:15","搭 N'EX 前往成田（預計）","APA 新橋御成門","成田機場","步行至新橋 → JR 東京站 → N'EX｜約 90–105 分","JR 市區段與 N'EX 合計預算 ¥3,250（NT$679），保留國際線至少約 3 小時報到緩衝。",3250,"https://www.jreast.co.jp/en/"],
-["15:15–18:25","機場報到、安檢與晚餐（預計）","成田機場車站","成田機場航廈","步行","機場餐費抓 ¥1,500（NT$314）；實際航廈與櫃檯依航空公司通知。",1500],
-["18:25–21:50","虎航 IT203 成田返桃園（預計）","成田機場","桃園機場","飛機｜約 4 小時 25 分，含時差","候選時刻 18:25 出發、21:50 抵台；1/3 實際執飛日期及座位需購票前核對。單程預算 ¥52,000（NT$10,868），非即時報價。",52000,"https://www.tigerairtw.com/ready-to-go/timetable"]]}
+{title:"東京最後一天與羽田過夜",summary:"退房寄放行李後安排最後採買；晚上前往羽田第 3 航廈，在公共區等候凌晨報到。",stay:"羽田機場第 3 航廈公共區｜24 小時開放",stops:[["APA 新橋御成門",35.6619,139.7537],["新橋／銀座",35.6695,139.7633],["羽田機場第 3 航廈",35.5447,139.768]],routes:[[0],[0,1],[1],[1,0],[0,2],[2]],events:[
+["09:00–10:00","早餐、退房並寄放行李（預計）","APA 新橋御成門","APA 櫃檯","飯店內｜¥0（需確認）","飯店 10:00 退房；寄放到晚上須先向櫃檯確認。早餐抓 ¥900（NT$188）。",900,"https://www3.apahotel.com/en/hotel/syutoken/tokyo/shinbashi-onarimon/"],
+["10:00–18:30","東京最後採買與晚餐（預計）","飯店","新橋／銀座／東京站附近","步行或地鐵","保留彈性給最後採買，不再塞遠程景點。購物另計，交通與晚餐預留 ¥2,200（NT$460）。",2200],
+["18:30–19:30","回飯店取行李、整理（預計）","新橋／銀座","APA 新橋御成門","步行或地鐵","確認護照、登機資料、行動電源與保暖衣物都在隨身行李。",0],
+["19:30–21:00","前往羽田機場第 3 航廈（預計）","APA 新橋御成門","羽田機場第 3 航廈","都營淺草線／京急線＋步行｜約 45–60 分","避開末班車風險，預留轉乘與拖行李時間；車資抓 ¥700（NT$146）。",700,"https://tokyo-haneda.com/en/access/train/index.html"],
+["21:00–03:15","羽田第 3 航廈公共區等候","羽田機場第 3 航廈","第 3 航廈 1F／4F 公共區","航廈內步行","第 3 航廈 24 小時開放，國際線旅客可在公共區過夜。護照與行程資料備妥，貴重物品貼身；Air Lawson（1F）及 Cafe Cardinal（4F）為 24 小時選項。",1000,"https://tokyo-haneda.com/en/faq/terminal_details.html"]]},
+{title:"樂桃清晨航班返台",summary:"03:15 起至樂桃櫃檯報到與託運行李；完成安檢、出境後搭 05:45 航班回桃園。",stay:"返抵台灣",stops:[["羽田機場第 3 航廈",35.5447,139.768],["桃園機場第 1 航廈",25.081,121.237]],routes:[[0],[0],[0,1],[1]],events:[
+["03:15–04:00","樂桃櫃檯報到與託運行李","羽田機場第 3 航廈公共區","第 3 航廈 3F 樂桃報到櫃檯","航廈內步行","羽田出發須至人工櫃檯辦理。05:45 起飛的受理時間為起飛前 150–50 分鐘，即 03:15 開始、最晚 04:55 截止；有託運行李，建議 03:15 就排隊。",0,"https://www.flypeach.com/en/lm/ai/airports/airportguide_international/hnd"],
+["04:00–05:15","安檢、出境與前往登機門","羽田機場第 3 航廈 3F","指定登機門","安檢＋出境審查＋步行","完成報到後直接進安檢與出境，不要再回公共區；以 05:15 前抵達登機門為目標。",0],
+["01/04 05:45–08:55","樂桃 MM859 已訂航班","羽田機場第 3 航廈","桃園機場第 1 航廈","飛機｜A320neo，含 1 小時時差","Standard 票價含 1 件託運行李。起飛與抵達時間、登機門以當日航班資訊及航空公司通知為準。",0,"https://www.flypeach.com/en/lm/ai/airports/airportguide_international/hnd"],
+["08:55 之後","入境、領取行李","桃園機場第 1 航廈","入境大廳","步行","預留入境審查與等候行李時間，再安排返家交通。",0]]}
 ];
 days.splice(0,days.length,...detailedDays);
 eventStops.splice(0,eventStops.length,...detailedDays.map(d=>d.routes));
@@ -164,7 +169,7 @@ const root=document.querySelector("#panels");
 const total=days.reduce((sum,d)=>sum+d.events.reduce((s,e)=>s+Number(e[6]||0),0),77650);
 const estimate=document.createElement("div");
 estimate.className="estimate";
-estimate.innerHTML='<strong>暫訂旅費（單人）</strong><span>含 12/31 上午滑雪與跨年晚餐：¥'+total.toLocaleString("ja-JP")+'（約 NT$'+Math.round(total*.209).toLocaleString("en-US")+'）</span><small>含機票估算 ¥100,000、湯澤 2 晚 ¥17,650、東京 3 晚 ¥60,000；未含購物與額外行李。12/31 不滑可減約 ¥19,000。換算用 2026/11/30 台銀即期賣出附近的 1 日圓 ≈ NT$0.209，實際匯率依付款時為準。</small>';
+estimate.innerHTML='<strong>未訂項目旅費估算（單人）</strong><span>含 12/31 上午滑雪與跨年晚餐：¥'+total.toLocaleString("ja-JP")+'（約 NT$'+Math.round(total*.209).toLocaleString("en-US")+'）</span><small>來回機票已購買，不再列入此估算；目前主要包含湯澤 2 晚 ¥17,650、東京 3 晚 ¥60,000、交通、餐食與活動，未含購物。12/31 不滑可減約 ¥19,000。換算以 1 日圓 ≈ NT$0.209 粗估，實際匯率依付款時為準。</small>';
 root.before(estimate);
 days.forEach((d,i)=>{
   const panel=document.createElement("section");
@@ -235,7 +240,7 @@ document.querySelectorAll(".tab").forEach(t=>{
     e.preventDefault();show(n,true);
   });
 });
-const start=Number((location.hash.match(/^#day-([1-6])$/)||[])[1]||1)-1;
+const start=Number((location.hash.match(/^#day-([1-7])$/)||[])[1]||1)-1;
 show(start);
 </script>
 </body></html>
