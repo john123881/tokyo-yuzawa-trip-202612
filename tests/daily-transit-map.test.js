@@ -14,10 +14,10 @@ const page = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 test('daily transit data lists every station instead of an approximate range', () => {
   assert.equal(transitByDay.length, 7);
   const nex = transitByDay[0].find(route => route.id === 'nex-narita-tokyo');
-  assert.deepEqual(nex.stations, ['成田機場第1航廈', '機場第2航廈', '東京']);
+  assert.deepEqual(nex.stations.map(station => station.zh), ['成田機場第1航廈', '機場第2航廈', '東京']);
 
   const joetsu = transitByDay[0].find(route => route.id === 'joetsu-tokyo-yuzawa');
-  assert.deepEqual(joetsu.stations, [
+  assert.deepEqual(joetsu.stations.map(station => station.zh), [
     '東京', '上野', '大宮', '熊谷', '本庄早稻田', '高崎', '上毛高原', '越後湯澤',
   ]);
 
@@ -30,7 +30,11 @@ test('rail diagram renders all stations with highlighted endpoints', () => {
   const html = renderRailDiagram(route);
 
   assert.match(html, /<svg[^>]+class="rail-diagram"/);
-  for (const station of route.stations) assert.match(html, new RegExp(`>${station}<`));
+  for (const station of route.stations) {
+    assert.match(html, new RegExp(`>${station.zh}<`));
+    assert.match(html, new RegExp(`>${station.ja}<`));
+    assert.match(html, new RegExp(`>${station.en}<`));
+  }
   assert.equal((html.match(/rail-stop endpoint/g) || []).length, 2);
   assert.match(html, /stroke="#1f5a91"/);
   assert.match(html, /路線上的車站，不代表列車每站停靠/);
@@ -83,4 +87,46 @@ test('transfer branches leave room for readable station labels on mobile', () =>
   assert.match(html, /viewBox="0 0 300 /);
   assert.match(html, /class="rail-transfer-line" x1="126"/);
   assert.match(html, /class="rail-transfer-label" x="152"/);
+});
+
+test('every fixed station and transfer has Chinese Japanese and English names', () => {
+  for (const route of transitByDay.flat().filter(route => !route.pending)) {
+    for (const station of route.stations) {
+      assert.equal(typeof station, 'object');
+      for (const language of ['zh', 'ja', 'en']) {
+        assert.equal(typeof station[language], 'string');
+        assert.ok(station[language].trim(), `${route.id} is missing ${language}`);
+      }
+    }
+    for (const transfer of route.transfers || []) {
+      assert.equal(typeof transfer.line, 'object');
+      for (const language of ['zh', 'ja', 'en']) assert.ok(transfer.line[language].trim());
+    }
+  }
+
+  const joetsu = transitByDay[0].find(route => route.id === 'joetsu-tokyo-yuzawa');
+  assert.deepEqual(joetsu.stations.at(-1), {
+    zh: '越後湯澤', ja: '越後湯沢', en: 'Echigo-Yuzawa',
+  });
+});
+
+test('rail diagram renders three escaped label rows per station', () => {
+  const html = renderRailDiagram({
+    title: '測試', color: '#123456', pending: false,
+    stations: [{ zh: '<中文>', ja: '<日本語>', en: '<English>' }],
+  });
+  assert.match(html, /class="rail-station-zh endpoint-label"/);
+  assert.match(html, /class="rail-station-ja endpoint-label"/);
+  assert.match(html, /class="rail-station-en endpoint-label"/);
+  assert.match(html, /&lt;中文&gt;/);
+  assert.match(html, /&lt;日本語&gt;/);
+  assert.match(html, /&lt;English&gt;/);
+  assert.doesNotMatch(html, />\s*<中文>/);
+});
+
+test('long trilingual routes keep readable mobile text without height scaling', () => {
+  assert.doesNotMatch(page, /\.rail-diagram\{[^}]*max-height/);
+  assert.match(page, /\.rail-station-ja\{font-size:14px\}/);
+  assert.match(page, /\.rail-station-en\{font-size:13px\}/);
+  assert.match(page, /\.rail-transfer-label\{font-size:13px\}/);
 });
