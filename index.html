@@ -12,6 +12,7 @@
 .event.is-active{border-color:var(--sea);box-shadow:0 0 0 2px #186f7920}.map-panel .sub{min-height:20px}
 .price{font-weight:750;color:var(--sea)}.estimate{display:grid;gap:5px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 20px;margin-bottom:27px}.estimate strong{font-size:15px}.estimate span{font-size:20px;font-weight:750;color:var(--sea)}.estimate small{color:var(--muted);font-size:12px}.clock{min-width:150px}@media(max-width:700px){.clock{min-width:104px}}
 .prep-nav{padding-top:14px;text-align:right}.prep-nav a{display:inline-block;background:#e1efeb;border-radius:12px;padding:8px 14px;text-decoration:none;font-weight:700}.prep-nav a:focus-visible{outline:3px solid var(--orange)}
+.transit-overview{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}.transit-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px}.transit-heading h4{font-size:15px;margin:0}.transit-heading span,.transit-empty{font-size:12px;color:var(--muted)}.transit-route{border-top:1px solid var(--line)}.transit-route:last-child{border-bottom:1px solid var(--line)}.transit-route summary{list-style:none;display:grid;grid-template-columns:80px minmax(0,1fr) 20px;gap:9px;align-items:start;padding:12px 2px;cursor:pointer}.transit-route summary::-webkit-details-marker{display:none}.transit-time{font-size:11px;color:var(--orange);font-weight:750}.transit-route summary strong{display:block;font-size:13px}.transit-route summary small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;margin-top:2px}.transit-route summary small i{width:16px;height:4px;border-radius:4px;background:var(--line-color);flex:0 0 auto}.transit-toggle{font-size:18px;color:var(--sea);line-height:1}.transit-route[open] .transit-toggle{transform:rotate(45deg)}.transit-route-body{padding:0 2px 14px 89px}.rail-diagram{display:block;width:100%;height:auto;max-height:540px;overflow:visible}.rail-main-line{stroke-width:8;stroke-linecap:round}.rail-transfer-line{stroke-width:5;stroke-linecap:round}.rail-stop{stroke-width:4}.rail-station-label{font:12px system-ui,-apple-system,"Noto Sans TC",sans-serif;fill:var(--muted)}.rail-station-label.endpoint-label{font-weight:750;fill:var(--ink)}.rail-transfer-label{font:10px system-ui,-apple-system,"Noto Sans TC",sans-serif;fill:var(--muted)}.rail-disclaimer,.transit-note,.transit-pending{margin:6px 0 0;font-size:11px;color:var(--muted)}.transit-pending{background:#f3f5f4;border-radius:9px;padding:10px}.transit-route.is-selected{background:#f4f9f8}.transit-route.is-selected summary strong{color:var(--sea)}
 /* Keep long names, links and prices inside narrow viewports. */
 .wrap,.day-panel,.day-intro,.day-intro>div,.layout,.schedule,.map-panel,.event,.event-title,.event-body,.detail,.detail dd,.estimate{min-width:0}
 .day-intro p,.pill,.event-title,.detail dd,.event-body p,.map-list li,.estimate span,.estimate small,.foot{overflow-wrap:anywhere}
@@ -43,7 +44,10 @@
   .detail{grid-template-columns:minmax(0,70px) minmax(0,1fr);gap:8px;font-size:13px}
   .estimate{padding:14px}
   .estimate span{font-size:17px}
+  .transit-heading{align-items:flex-start}.transit-heading span{display:none}
+  .transit-route summary{grid-template-columns:1fr 20px;min-height:48px}.transit-time{grid-column:1/-1}.transit-route-body{padding:0 4px 15px}.transit-route:not([open])>.transit-route-body{display:none}.rail-station-label{font-size:13px}.rail-transfer-label{font-size:10px}
 }
+@media(min-width:481px){.transit-route>.transit-route-body{display:block!important}.transit-toggle{display:none}}
 </style>
 </head>
 <body>
@@ -64,6 +68,7 @@
 </main>
 <footer class="foot"><div class="wrap"><p>來回機票已訂，實付 NT$11,939；住宿與其他行程仍以完成訂位後的資料為準。地圖標的是停留點，虛線只是概略順序，不代表鐵道或步行路線。點行程內「開啟路線」查看實際導航。</p><p>官方查詢：<a href="https://gala.co.jp/winter/" target="_blank" rel="noopener">GALA</a><a href="https://www.jreast.co.jp/" target="_blank" rel="noopener">JR 東日本</a><a href="https://www.flypeach.com/en/lm/ai/airports/airportguide_international/hnd" target="_blank" rel="noopener">樂桃羽田指南</a><a href="https://tokyo-haneda.com/en/" target="_blank" rel="noopener">羽田機場</a></p></div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="./transit-map.js"></script>
 <script>
 const days=[
 {title:"落地後直接去雪國",summary:"今天只移動、散步和休息。紅眼飛機抵達後不要排滑雪。",stay:"越後湯澤",stops:[["東京站",35.6812,139.7671],["越後湯澤站",36.9358,138.8095],["Kaido Yuzawa Onsen Hostel",36.94,138.81]],events:[
@@ -120,7 +125,7 @@ const detailedDays=[
 ["13:30–16:00","同區域自主練習（預計）","PALPAL","GALA 合適雪道","纜車／滑雪","今天重點是能穩定停下與轉彎；雪況不好或疲累就提早收工，費用已包含在雪票。",0],
 ["16:10–17:00","還裝備、搭接駁回旅館（預計）","GALA 湯澤","越後湯澤站 → 青年旅館","免費接駁約 10 分＋步行 5–10 分","租借區可能排隊；若 12/31 想再滑，明天當日再租，避免天氣變動時先付跨日裝備費。",0],
 ["18:00–19:15","魚沼の畑晚餐（預計）","青年旅館","越後湯澤站 → 青年旅館","步行往返約 15 分","改吃站內魚沼の畑，預留 ¥2,000（NT$418）；一般營業至 19:00（末點 18:30），冬季與年末時間需再核，若趕不上改站內美食或旅館一樓輕食。",2000,"https://www.e-yuzawa.gr.jp/sys/gourmet/"]]},
-{title:"湯澤滑雪、返回東京台場跨年",summary:"上午滑雪可視體力決定；退房後搭新幹線回東京，晚上參加台場 TOKYO NEW YEAR’S EVE ’26/27。",stay:"東京市區住宿（待確認）｜12/31–1/3，3晚預算估 ¥60,000（NT$12,540）",stops:[["Kaido Yuzawa Onsen Hostel",36.9381,138.8135],["越後湯澤站",36.9358,138.8095],["GALA 湯澤",36.9305,138.7991],["東京站",35.6812,139.7671],["東京市區住宿（待確認）",35.6663,139.7586],["東京王子大飯店 PORTO",35.6575,139.7484],["台場海濱公園",35.6283,139.7755]],routes:[[0],[0,1,2],[2],[2,1],[1],[1,3],[3,4],[4],[4,5],[5,4],[4,6],[6],[6],[6,4]],events:[
+{title:"湯澤滑雪、返回東京台場跨年",summary:"上午滑雪可視體力決定；退房後搭新幹線回東京，晚上參加台場 TOKYO NEW YEAR’S EVE ’26/27。",stay:"東京市區住宿（待確認）｜12/31–1/3，3晚預算估 ¥60,000（NT$12,540）",stops:[["Kaido Yuzawa Onsen Hostel",36.9381,138.8135],["越後湯澤站",36.9358,138.8095],["GALA 湯澤",36.9305,138.7991],["東京站",35.6812,139.7671],["東京市區住宿（待確認）",35.6663,139.7586],["東京王子大飯店 PORTO",35.6575,139.7484],["台場海濱公園",35.6283,139.7755],["新橋站",35.6663,139.7586]],routes:[[0],[0,1,2],[2],[2,1],[1],[1,3],[3,4],[4],[4,5],[5,4],[4,6],[6],[6],[6,4]],events:[
 ["07:30–08:30","早餐、退房並寄放行李（預計）","青年旅館","旅館櫃檯","旅館內｜¥0（需確認）","10:00 前退房。先問旅館能否寄到下午；不行就在越後湯澤站使用置物櫃，預抓 ¥800（NT$167）。早餐 ¥800（NT$167）。",800,"https://travel.rakuten.co.jp/HOTEL/202906/202906.html"],
 ["08:30–09:00","前往 GALA（預計）","旅館／越後湯澤站","GALA 湯澤","步行＋免費接駁｜約 25–30 分","若前一日體力不足，取消今天滑雪，改在溫泉街吃早餐與泡湯。",0],
 ["09:00–11:00","可選：上午再滑（預計）","GALA 租借區","GALA 初學雪道","雪場內","網路 4 小時雪票 ¥7,000（NT$1,463）＋一日雪具 ¥6,500（NT$1,359）＋雪衣褲 ¥5,500（NT$1,150），合計 ¥19,000（NT$3,971）。租借沒有半日折扣；這段可整筆省略。",19000,"https://gala.co.jp/winter/hours-pricing/"],
@@ -184,7 +189,7 @@ days.forEach((d,i)=>{
   panel.setAttribute("role","tabpanel");
   panel.setAttribute("aria-labelledby","tab-"+i);
   panel.hidden=i!==0;
-  panel.innerHTML='<div class="day-intro"><div><div class="eyebrow" style="color:#b46b4d">DAY '+String(i+1).padStart(2,"0")+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.summary)+'</p></div><span class="pill">住宿：'+esc(d.stay)+'</span></div><div class="layout"><div class="schedule"><h3>當日行程 · 點擊展開詳情</h3></div><aside class="map-panel"><h3>當日地圖</h3><p class="sub">點開左側行程，地圖會聚焦該段起訖地點</p><div id="map-'+i+'" class="day-map" style="height:390px;border-radius:11px;background:#e4eeeb" aria-label="當日行程地圖"></div><p class="map-fallback">地圖需要網路載入；實際交通可點行程的 Google 地圖連結。</p><ul class="map-list"></ul></aside></div>';
+  panel.innerHTML='<div class="day-intro"><div><div class="eyebrow" style="color:#b46b4d">DAY '+String(i+1).padStart(2,"0")+'</div><h2>'+esc(d.title)+'</h2><p>'+esc(d.summary)+'</p></div><span class="pill">住宿：'+esc(d.stay)+'</span></div><div class="layout"><div class="schedule"><h3>當日行程 · 點擊展開詳情</h3></div><aside class="map-panel"><h3>當日地圖</h3><p class="sub">點開左側行程，地圖會聚焦該段起訖地點</p><div id="map-'+i+'" class="day-map" style="height:390px;border-radius:11px;background:#e4eeeb" aria-label="當日行程地圖"></div><p class="map-fallback">地圖需要網路載入；實際交通可點行程的 Google 地圖連結。</p><ul class="map-list"></ul>'+TransitMap.renderTransitOverview(TransitMap.transitByDay[i],i)+'</aside></div>';
   const schedule=panel.querySelector(".schedule");
   d.events.forEach((e,j)=>{
     const card=document.createElement("details");
@@ -198,11 +203,26 @@ days.forEach((d,i)=>{
     });
     schedule.append(card);
   });
+  panel.querySelectorAll(".transit-route").forEach((routeCard,transitIndex)=>{
+    routeCard.addEventListener("toggle",()=>{
+      if(!routeCard.open)return;
+      selectTransit(i,transitIndex);
+    });
+    routeCard.querySelector("summary").addEventListener("click",()=>{
+      if(routeCard.open)selectTransit(i,transitIndex);
+    });
+  });
   root.append(panel);
 });
 let active=0;
 const maps=new Map();
-function renderMap(i,eventIndex=null){
+function selectTransit(dayIndex,transitIndex){
+  const panel=document.querySelector("#panel-"+dayIndex);
+  panel.querySelectorAll(".transit-route").forEach((card,index)=>card.classList.toggle("is-selected",index===transitIndex));
+  panel.querySelectorAll(".event").forEach(card=>card.classList.remove("is-active"));
+  renderMap(dayIndex,null,transitIndex);
+}
+function renderMap(i,eventIndex=null,transitIndex=null){
   if(!window.L)return;
   const panel=document.querySelector("#panel-"+i),d=days[i];
   let state=maps.get(i);
@@ -213,16 +233,25 @@ function renderMap(i,eventIndex=null){
     maps.set(i,state);
   }
   state.layer.clearLayers();
-  const indexes=eventIndex===null?d.stops.map((_,n)=>n):eventStops[i][eventIndex];
+  const transit=transitIndex===null?null:TransitMap.transitByDay[i][transitIndex];
+  const indexes=transit?d.stops.map((_,n)=>n):(eventIndex===null?d.stops.map((_,n)=>n):eventStops[i][eventIndex]);
   const selected=indexes.map(n=>d.stops[n]),pts=selected.map(s=>[s[1],s[2]]);
-  selected.forEach(s=>L.marker([s[1],s[2]]).addTo(state.layer).bindPopup("<b>"+esc(s[0])+"</b>"));
-  if(pts.length>1)L.polyline(pts,{color:"#c76a48",weight:4,dashArray:"5 8",opacity:.9}).addTo(state.layer);
-  panel.querySelector(".map-panel h3").textContent=eventIndex===null?"當日地圖":d.events[eventIndex][1];
-  panel.querySelector(".map-panel .sub").textContent=eventIndex===null?"點開左側行程，地圖會聚焦該段起訖地點":"這段行程的已知地點；虛線僅表示順序，不是實際道路";
-  panel.querySelector(".map-list").innerHTML=selected.map((s,n)=>"<li>"+(n+1)+". "+esc(s[0])+"</li>").join("");
+  const endpointIndexes=transit?[transit.from,transit.to]:[];
+  selected.forEach((s,index)=>{
+    if(transit){
+      const stopIndex=indexes[index],isEndpoint=endpointIndexes.includes(stopIndex);
+      L.circleMarker([s[1],s[2]],{radius:isEndpoint?11:5,color:isEndpoint?transit.color:"#61747a",weight:isEndpoint?5:2,fillColor:isEndpoint?"#fff":"#dce5e2",fillOpacity:1,opacity:isEndpoint?1:.25}).addTo(state.layer).bindPopup("<b>"+esc(s[0])+"</b>");
+    }else L.marker([s[1],s[2]]).addTo(state.layer).bindPopup("<b>"+esc(s[0])+"</b>");
+  });
+  const focusPoints=transit?endpointIndexes.map(n=>d.stops[n]).filter(Boolean).map(s=>[s[1],s[2]]):pts;
+  if(focusPoints.length>1)L.polyline(focusPoints,{color:transit?transit.color:"#c76a48",weight:4,dashArray:"5 8",opacity:.9}).addTo(state.layer);
+  panel.querySelector(".map-panel h3").textContent=transit?transit.title:(eventIndex===null?"當日地圖":d.events[eventIndex][1]);
+  panel.querySelector(".map-panel .sub").textContent=transit?"起點與終點已亮起；虛線僅表示方向，不是實際鐵道路軌":(eventIndex===null?"點開左側行程，地圖會聚焦該段起訖地點":"這段行程的已知地點；虛線僅表示順序，不是實際道路");
+  const listStops=transit?endpointIndexes.map(n=>d.stops[n]).filter(Boolean):selected;
+  panel.querySelector(".map-list").innerHTML=listStops.map((s,n)=>"<li>"+(n+1)+". "+esc(s[0])+"</li>").join("");
   state.map.invalidateSize();
-  if(pts.length>1)state.map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:15});
-  else state.map.setView(pts[0],13);
+  if(focusPoints.length>1)state.map.fitBounds(L.latLngBounds(focusPoints).pad(.25),{maxZoom:15});
+  else if(focusPoints.length===1)state.map.setView(focusPoints[0],13);
   setTimeout(()=>state.map.invalidateSize(),80);
 }
 function show(i,focus=false){
