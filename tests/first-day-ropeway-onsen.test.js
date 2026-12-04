@@ -27,5 +27,5 @@ test('ropeway and bath constraints are explicit', () => {
 test('first-day map includes the ropeway and sake bath stops', () => {
   assert.match(html, /\["湯澤高原纜車",36\./);
   assert.match(html, /\["ぽんしゅ館 酒風呂",36\./);
-  assert.match(html, /routes:\[\[0\],\[0\],\[0\],\[0,1\],\[1,2\],\[2,3\],\[3,4\],\[4,5\],\[5,6\],\[6\],\[6,4\],\[4,7\],\[7,8,4\]\]/);
+  assert.match(html, /routes:\[\[0\],\[0\],\[0\],\[0,1\],\[1\],\[1,2\],\[2,3\],\[3,4\],\[4,5\],\[5,6\],\[6\],\[6,4\],\[4,7\],\[7,8,4\]\]/);
 });
