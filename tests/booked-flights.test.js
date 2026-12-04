@@ -41,6 +41,10 @@ test('return flight and Haneda overnight plan match the booking', () => {
   assert.match(html, /08:55/);
 });
 
+test('January 3 map routes stay aligned through luggage pickup and Haneda transfer', () => {
+  assert.match(html, /title:"東京最後一天與羽田過夜"[\s\S]*?routes:\[\[0\],\[0,1\],\[1,0\],\[0,2\],\[2\]\],events:/);
+});
+
 test('paid round-trip airfare is included without exposing booking credentials', () => {
   assert.match(html, /來回機票實付 NT\$11,939/);
   assert.doesNotMatch(html, /88EE7F|LIU CHONGQING|16F|14F/);
