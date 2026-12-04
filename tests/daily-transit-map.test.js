@@ -78,7 +78,7 @@ test('Odaiba transit highlights Shimbashi rather than the unknown hotel', () => 
   const inbound = transitByDay[2].find(route => route.id === 'yurikamome-back');
   assert.equal(outbound.from, 7);
   assert.equal(inbound.to, 7);
-  assert.match(page, /\["台場海濱公園",35\.6283,139\.7755\],\["新橋站",35\.6663,139\.7586\]/);
+  assert.match(page, /\["台場海濱公園",35\.6283,139\.7755\],\["新橋站",35\.666379,139\.7583398\]/);
 });
 
 test('transfer branches leave room for readable station labels on mobile', () => {
