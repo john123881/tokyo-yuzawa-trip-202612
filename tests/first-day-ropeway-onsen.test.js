@@ -6,6 +6,7 @@ const test = require('node:test');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 
 test('December 29 schedules the approved ropeway, check-in, bath, and dinner sequence', () => {
+  assert.match(html, /12:40–13:35[^\n]*中野屋：へぎ蕎麥午餐/);
   assert.match(html, /13:35–13:50[^\n]*步行前往湯澤高原纜車站/);
   assert.match(html, /14:10–16:20[^\n]*湯澤高原觀光纜車與雪景/);
   assert.match(html, /16:20–17:00[^\n]*返回 Sansan 辦理入住/);

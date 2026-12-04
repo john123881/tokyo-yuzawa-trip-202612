@@ -41,4 +41,3 @@
 - [ ] **Step 3: Update `detailedDays[0]` with the ropeway, Sansan check-in, sake bath, dinner, sources, costs, stops, and routes.**
 - [ ] **Step 4: Run the focused test, then `node --test tests\\*.test.js`.**
 - [ ] **Step 5: Commit and publish the verified change.**
-

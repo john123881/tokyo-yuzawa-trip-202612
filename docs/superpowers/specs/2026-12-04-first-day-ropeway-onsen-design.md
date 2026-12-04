@@ -17,4 +17,3 @@ Update the booked 12/29 arrival day so a non-ski afternoon includes the Yuzawa K
 - Uphill ropeway target must respect the published 16:20 final ascent and 17:00 final descent.
 - Sansan check-in must be complete by 21:00.
 - Budget is approximate: ropeway ¥3,500; bath ¥950; towel ¥200.
-
