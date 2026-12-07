@@ -18,9 +18,14 @@ test('confirmed itinerary stops use verified entrance or facility coordinates', 
     '["雜司谷鬼子母神堂",35.7221228,139.7132761]',
     '["Sunshine 水族館",35.7289254,139.7201573]',
     '["築地食堂 源ちゃん",35.7291789,139.7187677]',
+    '["鎌倉高校前平交道",35.306694,139.502083]',
+    '["江之島 Sea Candle",35.299722,139.478333]',
   ];
 
   for (const stop of verifiedStops) {
     assert.ok(html.includes(stop), `missing verified map stop: ${stop}`);
   }
+
+  assert.doesNotMatch(html, /\["鎌倉高校前平交道",35\.3067,139\.5008\]/);
+  assert.doesNotMatch(html, /\["江之島 Sea Candle",35\.2997,139\.4803\]/);
 });
