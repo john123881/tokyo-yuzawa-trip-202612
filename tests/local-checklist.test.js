@@ -55,3 +55,23 @@ test('published checklist contains no Google or iframe integration', () => {
   assert.match(html, /checklist-app\.js/);
   assert.match(html, /清除網站資料|同一.*瀏覽器/);
 });
+
+test('checklist covers first-time ski safety and the booked return flight', () => {
+  const source = fs.readFileSync(appPath, 'utf8');
+  const requiredDetails = [
+    '1/4 回程航班',
+    '第三人責任',
+    '救援／搜索費用',
+    '排汗內層',
+    '不要穿兩雙襪子',
+    '手套通常只販售、不出租',
+    '腳跟明顯浮動',
+    '不要停在雪道中央',
+    '025-785-6444',
+    '119',
+  ];
+
+  for (const detail of requiredDetails) {
+    assert.ok(source.includes(detail), `missing checklist detail: ${detail}`);
+  }
+});
