@@ -9,7 +9,7 @@ const { transitByDay } = require('../transit-map.js');
 
 function kamakuraBlock() {
   const start = html.indexOf('{title:"鎌倉大佛、灌籃高手平交道與江之島"');
-  const end = html.indexOf('{title:"東京最後一天與羽田過夜"', start);
+  const end = html.indexOf('{title:"佐原老街與羽田過夜"', start);
   return start >= 0 && end > start ? html.slice(start, end) : '';
 }
 
